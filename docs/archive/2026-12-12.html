@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Roundup — December 12, 2026 — PDD</title>
+
+  <!-- Tailwind CSS via CDN — no build step needed -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            amber: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' },
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.5s ease forwards',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(16px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Staggered fade-in for sections */
+    .section-card { opacity: 0; animation: fadeUp 0.5s ease forwards; }
+    .section-card:nth-child(1) { animation-delay: 0.1s; }
+    .section-card:nth-child(2) { animation-delay: 0.2s; }
+    .section-card:nth-child(3) { animation-delay: 0.3s; }
+    .section-card:nth-child(4) { animation-delay: 0.4s; }
+    .section-card:nth-child(5) { animation-delay: 0.5s; }
+
+    /* Section color pills */
+    .pill-purple  { background: #ede9fe; color: #7c3aed; }
+    .pill-teal    { background: #ccfbf1; color: #0f766e; }
+    .pill-orange  { background: #ffedd5; color: #c2410c; }
+    .pill-green   { background: #dcfce7; color: #15803d; }
+    .pill-pink    { background: #fce7f3; color: #be185d; }
+
+    /* Dark mode pills */
+    .dark .pill-purple  { background: #3b0764; color: #c4b5fd; }
+    .dark .pill-teal    { background: #042f2e; color: #5eead4; }
+    .dark .pill-orange  { background: #431407; color: #fed7aa; }
+    .dark .pill-green   { background: #052e16; color: #86efac; }
+    .dark .pill-pink    { background: #500724; color: #f9a8d4; }
+
+    /* Section header border colors */
+    .border-purple { border-color: #7c3aed; }
+    .border-teal   { border-color: #0f766e; }
+    .border-orange { border-color: #c2410c; }
+    .border-green  { border-color: #15803d; }
+    .border-pink   { border-color: #be185d; }
+
+    /* Smooth scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Story card hover */
+    .story-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .story-card:hover { transform: translateY(-2px); }
+  </style>
+</head>
+
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition-colors duration-300 min-h-screen font-sans">
+
+  <!-- TOP BAR -->
+  <div class="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-amber-500 text-lg">📰</span>
+        <span class="font-semibold text-sm text-slate-600 dark:text-slate-400 tracking-wide uppercase">Personal Daily Digest</span>
+      </div>
+      <button
+        id="darkModeToggle"
+        onclick="toggleDark()"
+        class="p-2 rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+        title="Toggle dark mode"
+        aria-label="Toggle dark mode"
+      >
+        <span id="darkIcon" class="hidden dark:inline">☀️</span>
+        <span id="lightIcon" class="dark:hidden">🌙</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    
+
+
+<header class="mb-10">
+  <div class="flex items-center gap-2 mb-3">
+    <span class="text-xs font-semibold tracking-widest uppercase text-amber-500">Saturday Edition — Weekly Roundup</span>
+  </div>
+  <h1 class="font-serif text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white leading-tight mb-2">
+    The Week in Review
+  </h1>
+  <p class="text-lg text-slate-500 dark:text-slate-400">December 12, 2026</p>
+</header>
+
+
+
+<section class="mb-10">
+  <div class="p-6 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700/50 rounded-2xl">
+    <p class="text-xs font-semibold tracking-widest uppercase text-amber-600 dark:text-amber-400 mb-3">This Week at a Glance</p>
+    <p class="text-slate-700 dark:text-slate-300 text-base leading-relaxed">This week marked a critical pivot from experimentation to structural integration, as institutional frameworks caught up with rapid agentic AI developments. From state governance partnerships in India to foundational open-source protocol donations, stakeholders are shifting focus from standalone models to systemic interoperability. Meanwhile, content ecosystems displayed fascinating localized resistance, proving that global internet culture cannot fully homogenize organic historical memes.</p>
+  </div>
+</section>
+
+
+
+
+<section class="mb-12">
+  <div class="flex items-center gap-3 mb-5">
+    <div class="h-1 w-8 bg-amber-500 rounded-full"></div>
+    <h2 class="text-xs font-semibold tracking-widest uppercase text-amber-600 dark:text-amber-400">Stories That Defined the Week</h2>
+  </div>
+
+  <div class="space-y-4">
+    
+    <div class="group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 story-card shadow-sm hover:shadow-md hover:border-amber-300 dark:hover:border-amber-600">
+      <div class="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-amber-500 text-white text-sm font-bold flex items-center justify-center shadow-sm">
+        1
+      </div>
+
+      
+      <div class="mb-3">
+        <span class="pill-purple text-xs font-semibold px-2.5 py-1 rounded-full">
+          AI Policy &amp; Responsible Tech
+        </span>
+      </div>
+
+      <h3 class="font-semibold text-lg text-slate-900 dark:text-white mb-2 leading-snug">
+        Anthropic Donates Model Context Protocol to Agentic AI Foundation
+      </h3>
+      <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-3">
+        Anthropic has officially transferred its Model Context Protocol to the Agentic AI Foundation to standardize how LLMs connect with external tools. This move democratizes agent infrastructure, reducing proprietary lock-in for enterprise builders. Next, we can expect broader ecosystem adoption and faster standardization of secure agentic workflows.
+      </p>
+      
+      <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOU18zaFhZamRYenFOcHFILXFnZlBON0JPYXNSVWVDam56dHNGenpPdG9rVmR6NE1URzljUU5qeEg5N3VmdVQ4OExNZHgxY0MxYksxcEg1d00zNnNleHQ2QUVJNFdZa0xRZGFmTHBqWlNiTDhkejJyTDV3NjA4Y1dNdFpIUlYtaUdpYTE1c2w0WVJkMnZyR0E2dlpWbmNlWnV2OV9hM1930gGrAUFVX3lxTE9QdTZfLXZjekRnX0tTWUtDTHhOc0F2ODV0NGlaSXVfVmNCY0FIZjN3V3Y0YTBlYXBYcHRqMmtpV0dDbmdaTjdsUENtejktV3E1c1Y4OTVlQkE5cUJhVTJvU0lucU1CSW1KNWZaenVFSTZSdGRkUFFHSkVwRThNMEE1aGw2STZwSUFXSzdNeXFrYVNLb3RWSHI5R19BNGtWTlhwa3NJeHljblpzZw?oc=5" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 transition-colors">
+        Read full story →
+      </a>
+      
+    </div>
+    
+    <div class="group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 story-card shadow-sm hover:shadow-md hover:border-amber-300 dark:hover:border-amber-600">
+      <div class="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-amber-500 text-white text-sm font-bold flex items-center justify-center shadow-sm">
+        2
+      </div>
+
+      
+      <div class="mb-3">
+        <span class="pill-green text-xs font-semibold px-2.5 py-1 rounded-full">
+          India — Broad Landscape
+        </span>
+      </div>
+
+      <h3 class="font-semibold text-lg text-slate-900 dark:text-white mb-2 leading-snug">
+        Telangana Eyes OpenAI Partnership To Bring AI Into Governance
+      </h3>
+      <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-3">
+        The state of Telangana is in active discussions with OpenAI to embed advanced AI models directly into public administrative workflows. This initiative aims to streamline citizen services and policy delivery at scale. Success here could establish a blueprint for AI-driven governance across developing nations.
+      </p>
+      
+      <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZmI4aERBSlhieVV4a0k3c2FIaXBxalFyZXl1azZQZmlGNmlDUVJ6UkFnZFB2QS1wYU81SVlucFk1aGtLRllmZF9hWHNyWWpiT2FrbUN2NVo2TGs3aE5LaGhNYjM5UDRreVFER3dFTG9HX2ZJV09OcW10WDZISFQ3enJzeUFndDg0WkF6dlRselRQSzNvNzhQYnNOZl9DcGJ6TmV6T21UaljSAa4BQVVfeXFMUEdIUVdYSGczRHNNMmR4M2JSZnNPdUhjcWp4MW5zSEpZbTJjQVZlaDV4S2JpOTlnTXI0cVdUU2JneEhLaTVGYWpvVWJDVU5hMlFad3VsMVVQS29UblZ5QzIwRWxqZ1dkU09nSHRaWWtMUWhJVldKTmFWMEEyOUlwMVlhNE9FYlFtdXd3SGM5aEdfcjVrM2kyQmRFT2owZTRUSHZBcVJaWTRIRi1HY05n?oc=5" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 transition-colors">
+        Read full story →
+      </a>
+      
+    </div>
+    
+    <div class="group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 story-card shadow-sm hover:shadow-md hover:border-amber-300 dark:hover:border-amber-600">
+      <div class="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-amber-500 text-white text-sm font-bold flex items-center justify-center shadow-sm">
+        3
+      </div>
+
+      
+      <div class="mb-3">
+        <span class="pill-purple text-xs font-semibold px-2.5 py-1 rounded-full">
+          AI Policy &amp; Responsible Tech
+        </span>
+      </div>
+
+      <h3 class="font-semibold text-lg text-slate-900 dark:text-white mb-2 leading-snug">
+        Niti Ayog Releases Exposure Assessment Framework for AI-Quantum Combo
+      </h3>
+      <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-3">
+        India&#39;s premier policy think tank has introduced a risk-assessment framework targeting the convergence of artificial intelligence and quantum computing. The guidelines focus on preempting high-stakes cybersecurity and systemic infrastructure risks. Organizations operating in critical sectors will need to audit their technology stacks against these benchmarks.
+      </p>
+      
+      <a href="https://news.google.com/rss/articles/CBMi7gFBVV95cUxNUzhoUzZNMF9HeEREYlp1bl80NXlaSjFEMkRSVEtsdlU1eFJHRmlURzA1UlJweTQ0OGl2TkZFR1BNY2djekRNN2RHREd1Y24zbmhXNFljakVCSjJ2ZEdHS3F1bmVUd1c1Q1VRVFlTWllFbjRwbjNGUDdtQlg1M2JJRFpOdjE1dTlOS1Q0TmYzdzJKNHgxTGpUYmg4Yk1sanNBYmYyeHdCdjI5OHRjR2YwTDQxUkdPVkhEeGFKS2s2aEdZZmJlMUEzUnNvOEpJeGdQU2g5SUVXSnMxM3VPT3JlMEF2OEJTcFZUVkNYektR0gHzAUFVX3lxTE4xQXRWZkoxa2JIY1RfSE13R2FZWkQ0NjNVbDZURUlMOTdodnBqU25kMWluWVF5OHNWUHdwYXRuLVAyMS1mVm5qTEdKZE1adzRqVkZjWGp3bEs1SWwwOTlXT1g2X1ZtYnBPV2MzUG52LU14blYyd2FpRU9zWlotZ25YU3hjNHlwYjkxOFY5bDJxenRBdmZWaW9YUDByZWFQTTlRVWJjcXhEQS0teXhWbmj4YnRsQk5jY2ItNEkyY0loc3hhMFZUcElKS3FLaEoxWkltQ2xieG5qLS1aN2NBYUg4UkhxSFh4SkpNMnZ0Sjd3MW9Idw?oc=5" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 transition-colors">
+        Read full story →
+      </a>
+      
+    </div>
+    
+    <div class="group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 story-card shadow-sm hover:shadow-md hover:border-amber-300 dark:hover:border-amber-600">
+      <div class="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-amber-500 text-white text-sm font-bold flex items-center justify-center shadow-sm">
+        4
+      </div>
+
+      
+      <div class="mb-3">
+        <span class="pill-teal text-xs font-semibold px-2.5 py-1 rounded-full">
+          Product Management in the AI Era
+        </span>
+      </div>
+
+      <h3 class="font-semibold text-lg text-slate-900 dark:text-white mb-2 leading-snug">
+        I Hated GPT-6.2. GPT-6.3 Astra Changed My Mind
+      </h3>
+      <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-3">
+        Lenny&#39;s Newsletter published a deep-dive review into OpenAI&#39;s GPT-6.3 Astra, highlighting massive breakthroughs in coding agents and persistent execution modes. The review demonstrates how multi-agent architectures are finally delivering reliable autonomous engineering workflows. Product managers must re-evaluate what technical debt cleanup looks like when agents can delete hundreds of thousands of lines overnight.
+      </p>
+      
+      <a href="https://www.lennysnewsletter.com/p/i-hated-gpt-62-gpt-63-astra-changed" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 transition-colors">
+        Read full story →
+      </a>
+      
+    </div>
+    
+    <div class="group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 story-card shadow-sm hover:shadow-md hover:border-amber-300 dark:hover:border-amber-600">
+      <div class="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-amber-500 text-white text-sm font-bold flex items-center justify-center shadow-sm">
+        5
+      </div>
+
+      
+      <div class="mb-3">
+        <span class="pill-pink text-xs font-semibold px-2.5 py-1 rounded-full">
+          Content Creator Trends
+        </span>
+      </div>
+
+      <h3 class="font-semibold text-lg text-slate-900 dark:text-white mb-2 leading-snug">
+        Absolute Ezhuthachan Trend Takes Over Global Social Media
+      </h3>
+      <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-3">
+        A viral movement centered around 16th-century Malayalam poet Ezhuthachan unexpectedly dominated global comment sections and meme formats across Instagram and X. The phenomenon highlights how hyper-local cultural figures can successfully subvert mainstream Western meme templates. It serves as a reminder of the unpredictable nature of global internet virality.
+      </p>
+      
+      <a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxNTkgtTGMzOUM5Um9xLVpDaG50c21PenAtdmhBNnBBMGxFNEhSVVJ6ZEpXYlBXNDFxTV9iWmhPUnB5OEkybmlDTVNZRTdXOHJKSHZFQ3REQTJHdmZtVWthNHQxTmFJd2pQN2hfOVVYdEhZYlJaU0V1U2c5UWJRajhWN041ZUQ2UTFXUTc2dTNIODk2S3Y4LTRZMG5CZklkQUJMOXRkeDF6QTVwZnZNTWpJZFBVbTcxVV9PVmhBYXNmNlRyS2xucXp5bENVZlpNaVA4elhrVHdYeXJPVWZiQzk2SkV30gHnAUFVX3lxTE1yMEJqanllZDVOOS00eGJpNlQyWUZESFZQUThRVE1Mc2Uzb0J4S2paaGVLTzB1bWdKWXE1d3JkSWFNc0FWRFRIVHJ1ZXhaSU5OR0FBampoOE11SEpqLUE2dmE5MTgzR2dXLVAwM09CZ0lRLTJBdC1TN2xOaV9LR1pFTVE2ZlpwYXJ5MWtMd09Cb3k1REZCTWE2Z2ZrcTRmd0J4Q21LNUxWZk0yd0xFdVNza1I1R0tlQXJtSTQtcFVqSXk1aFdoY1pYTU1xOURvNzVBNVNZQWoxNC1ZV0tyZ24xREtKUGFzaw?oc=5" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 transition-colors">
+        Read full story →
+      </a>
+      
+    </div>
+    
+  </div>
+</section>
+
+
+
+<div class="flex items-center gap-4 mb-8">
+  <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+  <span class="text-xs font-semibold tracking-widest uppercase text-slate-400 dark:text-slate-500">Section Roundups</span>
+  <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+</div>
+
+
+
+
+  
+  
+  
+  
+
+  <div class="section-card mb-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm">
+
+    
+    <div class="border-l-4 border-purple pl-5 pr-6 py-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800">
+      <span class="text-2xl" role="img">🔬</span>
+      <h2 class="font-bold text-lg text-slate-900 dark:text-white">AI Policy &amp; Responsible Tech</h2>
+    </div>
+
+    <div class="p-6">
+      
+      
+      <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-5">
+        Governments and international bodies this week aggressively pursued structural guardrails, moving beyond soft ethics to concrete frameworks. India&#39;s Niti Ayog released rigorous exposure guidelines for AI-quantum technologies, while state-level entities like Telangana sought direct operational partnerships. Meanwhile, foundational tech transfers like Anthropic&#39;s MCP donation signal that the industry is leaning toward open protocol governance.
+      </p>
+      
+
+      
+      
+      
+      <div class="space-y-4 mb-5">
+        
+        <div class="pb-4 border-b border-slate-100 dark:border-slate-800">
+          <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 leading-snug hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+            
+            <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOU18zaFhZamRYenFOcHFILXFnZlBON0JPYXNSVWVDam56dHNGenpPdG9rVmR6NE1URzljUU5qeEg5N3VmdVQ4OExNZHgxY0MxYksxcEg1d00zNnNleHQ2QUVJNFdZa0xRZGFmTHBqWlNiTDhkejJyTDV3NjA4Y1dNdFpIUlYtaUdpYTE1c2w0WVJkMnZyR0E2dlpWbmNlWnV2OV9hM1930gGrAUFVX3lxTE9QdTZfLXZjekRnX0tTWUtDTHhOc0F2ODV0NGlaSXVfVmNCY0FIZjN3V3Y0YTBlYXBYcHRqMmtpV0dDbmdaTjdsUENtejktV3E1c1Y4OTVlQkE5cUJhVTJvU0lucU1CSW1KNWZaenVFSTZSdGRkUFFHSkVwRThNMEE1aGw2STZwSUFXSzdNeXFrYVNLb3RWSHI5R19BNGtWTlhwa3NJeHljblpzZw?oc=5" target="_blank" rel="noopener noreferrer">Anthropic donates Model Context Protocol to Agentic AI Foundation</a>
+            
+          </h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-1.5">Anthropic handed over its core context protocol to an independent foundation, establishing a community-governed standard for agentic integrations.</p>
+          <span class="text-xs text-slate-400 dark:text-slate-500">TechGig</span>
+        </div>
+        
+        <div class="pb-4 ">
+          <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 leading-snug hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+            
+            <a href="https://news.google.com/rss/articles/CBMi7gFBVV95cUxNUzhoUzZNMF9HeEREYlp1bl80NXlaSjFEMkRSVEtsdlU1eFJHRmlURzA1UlJweTQ0OGl2TkZFR1BNY2djekRNN2RHREd1Y24zbmhXNFljakVCSjJ2ZEdHS3F1bmVUd1c1Q1VRVFlTWllFbjRwbjNGUDdtQlg1M2JJRFpOdjE1dTlOS1Q0TmYzdzJKNHgxTGpUYmg4Yk1sanNBYmYyeHdCdjI5OHRjR2YwTDQxUkdPVkhEeGFKS2s2aEdZZmJlMUEzUnNvOEpJeGdQU2g5SUVXSnMxM3VPT3JlMEF2OEJTcFZUVkNYektR0gHzAUFVX3lxTE4xQXRWZkoxa2JIY1RfSE13R2FZWkQ0NjNVbDZURUlMOTdodnBqU25kMWluWVF5OHNWUHdwYXRuLVAyMS1mVm5qTEdKZE1adzRqVkZjWGp3bEs1SWwwOTlXT1g2X1ZtYnBPV2MzUG52LU14blYyd2FpRU9zWlotZ25YU3hjNHlwYjkxOFY5bDJxenRBdmZWaW9YUDByZWFQTTlRVWJjcXhEQS0teXhWbmh4YnRsQk5jY2ItNEkyY0loc3hhMFZUcElKS3FLaEoxWkltQ2xieG5qLS1aN2NBYUg4UkhxSFh4SkpNMnZ0Sjd3MW9Idw?oc=5" target="_blank" rel="noopener noreferrer">Niti Ayog sees high IT risk with AI, quantum combo, releases exposure assessment framework</a>
+            
+          </h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-1.5">India&#39;s policy think tank published comprehensive risk assessment guidelines to manage vulnerabilities arising from the intersection of AI and quantum computing.</p>
+          <span class="text-xs text-slate-400 dark:text-slate-500">ETLegalWorld</span>
+        </div>
+        
+      </div>
+      
+
+      
+      
+      
+      <div class="p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl">
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">📚 Deep Read</p>
+        <a href="https://www.amplifypartners.com/blog-posts/a-brief-story-about-file-formats-and-shipping-containers" target="_blank" rel="noopener noreferrer"
+           class="font-medium text-sm text-amber-600 dark:text-amber-400 hover:underline">
+          A brief story about file formats and shipping containers
+        </a>
+        
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">It offers a brilliant mental model for understanding how standardization shifts power dynamics in tech infrastructure.</p>
+        
+      </div>
+      
+    </div>
+  </div>
+  
+
+  
+  
+  
+  
+
+  <div class="section-card mb-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm">
+
+    
+    <div class="border-l-4 border-teal pl-5 pr-6 py-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800">
+      <span class="text-2xl" role="img">📋</span>
+      <h2 class="font-bold text-lg text-slate-900 dark:text-white">Product Management in the AI Era</h2>
+    </div>
+
+    <div class="p-6">
+      
+      
+      <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-5">
+        Product leadership this week grappled with the reality of deeply agentic workflows. As tools evolve to handle massive refactoring and multi-step execution autonomously, PMs are being forced to redefine their oversight frameworks. Upskilling in AI governance and architecture has transitioned from a nice-to-have resume bullet to an operational necessity.
+      </p>
+      
+
+      
+      
+      
+      <div class="space-y-4 mb-5">
+        
+        <div class="pb-4 border-b border-slate-100 dark:border-slate-800">
+          <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 leading-snug hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+            
+            <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPVzVsQkI2VUlFMFVaRkJHT2FIUW9hR25pRm1OamJJbnRaeDk3bGFBQjN5NHc4X2l5YlFLNTdxbjVIN3Y0elZuRkxPY2dSODJCaXlsaEZVWUFwd1lFdGZndkJGNGI4RVVpTktRbzdnT1dTUm5GN1FoQW1wdWdFdUJjMzlRdjlmR0g2UEJxa2hfQ0Y1NnRBSkdTRnJCWQ?oc=5" target="_blank" rel="noopener noreferrer">The AI Product Management Skills 2027 That Keep PMs Indispensable</a>
+            
+          </h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-1.5">An analysis of the changing competencies required for product managers to remain valuable as automated code generation and agentic workflows mature.</p>
+          <span class="text-xs text-slate-400 dark:text-slate-500">AICERTs</span>
+        </div>
+        
+        <div class="pb-4 ">
+          <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 leading-snug hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+            
+            <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxNekhaLVMzaU4xWnRKNXpfdjEzdnJnZzJYcGU0R2VMT2FOY1JWVTVjMXu3ZWZFazh6cXJwckUzVU1ZV2d1RXJJNHJxQXhLUVUxU1VSY09nVXJHX0xiRktCQi1zM2tlaFdscXZxcVhVOUNNNUZsVW50d2FrQy1aU2l5Z1RralZya1dqdFpZQkN3?oc=5" target="_blank" rel="noopener noreferrer">Google Adds 70+ Connected Apps to Gemini AI Assistant</a>
+            
+          </h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-1.5">Google expanded Gemini&#39;s ecosystem footprint by integrating over 70 connected apps, pushing assistant-driven workflows deeper into daily productivity.</p>
+          <span class="text-xs text-slate-400 dark:text-slate-500">The Tech Buzz</span>
+        </div>
+        
+      </div>
+      
+
+      
+      
+      
+      <div class="p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl">
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">📚 Deep Read</p>
+        <a href="https://www.lennysnewsletter.com/p/i-hated-gpt-62-gpt-63-astra-changed" target="_blank" rel="noopener noreferrer"
+           class="font-medium text-sm text-amber-600 dark:text-amber-400 hover:underline">
+          I Hated GPT-6.2. GPT-6.3 Astra Changed Mind
+        </a>
+        
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Provides an unfiltered, highly practical look at how cutting-edge agentic workflows actually perform under real-world engineering constraints.</p>
+        
+      </div>
+      
+    </div>
+  </div>
+  
+
+  
+  
+  
+  
+
+  <div class="section-card mb-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm">
+
+    
+    <div class="border-l-4 border-orange pl-5 pr-6 py-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800">
+      <span class="text-2xl" role="img">⚡</span>
+      <h2 class="font-bold text-lg text-slate-900 dark:text-white">AI Tools &amp; Launches</h2>
+    </div>
+
+    <div class="p-6">
+      
+      
+      <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-5">
+        The developer ecosystem this week focused intensely on storage performance, local security, and simulation engines. Benchmarks like MLPerf Storage showed specialized platforms outperforming standard cloud mountpoints for ML workloads. Meanwhile, community builders continue shipping robust local tools, reflecting a persistent desire for self-sovereignty over software environments.
+      </p>
+      
+
+      
+      
+      
+      <div class="space-y-4 mb-5">
+        
+        <div class="pb-4 border-b border-slate-100 dark:border-slate-800">
+          <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 leading-snug hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+            
+            <a href="https://lakefs.io/blog/s3-fuse-mount-performance-lakefs-mount/" target="_blank" rel="noopener noreferrer">LakeFS Outperformed Mountpoint for Amazon S3 on MLPerf Storage</a>
+            
+          </h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-1.5">Recent benchmark results highlighted lakeFS outperforming standard S3 storage connectors, signaling crucial performance gains for heavy machine learning pipelines.</p>
+          <span class="text-xs text-slate-400 dark:text-slate-500">Hacker News</span>
+        </div>
+        
+        <div class="pb-4 ">
+          <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 leading-snug hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+            
+            <a href="https://github.com/Azzurriii/egron" target="_blank" rel="noopener noreferrer">Show HN: Egron, an open-source macOS firewall in the spirit of Little Snitch</a>
+            
+          </h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-1.5">An open-source firewall utility for macOS gained traction on Hacker News, offering developers fine-grained control over network traffic.</p>
+          <span class="text-xs text-slate-400 dark:text-slate-500">Hacker News</span>
+        </div>
+        
+      </div>
+      
+
+      
+      
+      
+      <div class="p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl">
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">📚 Deep Read</p>
+        <a href="https://github.com/dadanobel/ptolemy" target="_blank" rel="noopener noreferrer"
+           class="font-medium text-sm text-amber-600 dark:text-amber-400 hover:underline">
+          Ptolemy – A 3D-accelerated Mac OS 9 and X emulator for Apple Silicon
+        </a>
+        
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">An incredible technical achievement in hardware emulation that showcases the raw power and flexibility of Apple Silicon.</p>
+        
+      </div>
+      
+    </div>
+  </div>
+  
+
+  
+  
+  
+  
+
+  <div class="section-card mb-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm">
+
+    
+    <div class="border-l-4 border-green pl-5 pr-6 py-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800">
+      <span class="text-2xl" role="img">🇮🇳</span>
+      <h2 class="font-bold text-lg text-slate-900 dark:text-white">India — Broad Landscape</h2>
+    </div>
+
+    <div class="p-6">
+      
+      
+      <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-5">
+        India&#39;s tech landscape experienced robust activity across public markets, institutional funding, and international diplomacy. New-age tech stocks posted strong rebounds led by Swiggy, while defense tech saw its first unicorn entrant with Raphe mPhibr raising significant capital. Concurrently, high-profile IPO preparations like Navi and strategic state-level governance talks underscored a maturing domestic ecosystem.
+      </p>
+      
+
+      
+      
+      
+      <div class="space-y-4 mb-5">
+        
+        <div class="pb-4 border-b border-slate-100 dark:border-slate-800">
+          <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 leading-snug hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+            
+            <a href="https://inc42.com/buzz/new-age-tech-stocks-add-6-5-bn-in-m-cap-this-week-swiggy-zooms-21/" target="_blank" rel="noopener noreferrer">New-Age Tech Stocks Add $6.5 Bn In M-Cap This Week, Swiggy Zooms 21%</a>
+            
+          </h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-1.5">Indian listed tech equities saw a strong recovery wave, with Swiggy rallying over 21% amidst broader market optimism.</p>
+          <span class="text-xs text-slate-400 dark:text-slate-500">Inc42 Media</span>
+        </div>
+        
+        <div class="pb-4 ">
+          <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 leading-snug hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+            
+            <a href="https://inc42.com/features/indian-unicorn-tracker-funding-investors-revenue-and-more/" target="_blank" rel="noopener noreferrer">Indian Unicorn Tracker: Funding, Investors, Revenue And More</a>
+            
+          </h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-1.5">Noida-based defence tech startup Raphe mPhibr entered the unicorn club after securing a massive funding round at a $2.25 Bn valuation.</p>
+          <span class="text-xs text-slate-400 dark:text-slate-500">Inc42 Media</span>
+        </div>
+        
+      </div>
+      
+
+      
+      
+      
+      <div class="p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl">
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">📚 Deep Read</p>
+        <a href="https://inc42.com/buzz/inside-ipo-bound-navis-cap-table-sachin-bansal-holds-81-stake-ahead-of-listings/" target="_blank" rel="noopener noreferrer"
+           class="font-medium text-sm text-amber-600 dark:text-amber-400 hover:underline">
+          Inside IPO-Bound Navi’s Cap Table: Sachin Bansal Holds 81% Stake Ahead Of Listing
+        </a>
+        
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Offers a rare look at founder concentration and cap table structures as major fintech players prepare for public listings.</p>
+        
+      </div>
+      
+    </div>
+  </div>
+  
+
+  
+  
+  
+  
+
+  <div class="section-card mb-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm">
+
+    
+    <div class="border-l-4 border-pink pl-5 pr-6 py-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800">
+      <span class="text-2xl" role="img">📱</span>
+      <h2 class="font-bold text-lg text-slate-900 dark:text-white">Content Creator Trends</h2>
+    </div>
+
+    <div class="p-6">
+      
+      
+      <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-5">
+        Content creation this week was defined by an unexpected cultural collision between global social media platforms and deep regional literature. The viral rise of the &#39;Absolute Ezhuthachan&#39; trend proved that global comment sections can be creatively hijacked by localized historical figures. Creators are increasingly leveraging hyper-specific cultural touchstones to cut through algorithmic monotony.
+      </p>
+      
+
+      
+      
+      
+      <div class="space-y-4 mb-5">
+        
+        <div class="pb-4 border-b border-slate-100 dark:border-slate-800">
+          <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 leading-snug hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+            
+            <a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxNTkgtTGMzOUM5Um9xLVpDaG50c21PenAtdmhBNnBBMGxFNEhSVVJ6ZEpXYlBXNDFxTV9iWmhPUnB5OEkybmlDTVNZRTdXOHJKSHZFQ3REQTJHdmZtVWthNHQxTmFJd2pQN2hfOVVYdEhZYlJaU0V1U2c5UWJRajhWN041ZUQ2UTFXUTc2dTNIODk2S3Y4LTRZMG5CZklkQUJMOXRkeDF6QTVwZnZNTWpJZFBVbTcxVV9PVmhBYXNmNlRyS2xucXp5bENVZlpNaVA4elhrVHdYeXJPVWZiQzk2SkV30gHnAUFVX3lxTE1yMEJqanllZDVOOS00eGJpNlQyWUZESFZQUThRVE1Mc2Uzb0J4S2paaGVLTzB1bWdKWXE1d3JkSWFNc0FWRFRIVHJ1ZXhaSU5OR0FBampoOE11SEpqLUE2dmE5MTgzR2dXLVAwM09CZ0lRLTJBdC1TN2xOaV9LR1pFTVE2ZlpwYXJ5MWtMd09Cb3k1REZCTWE2Z2ZrcTRmd0J4Q21LNUxWZk0yd0xFdVNza1I1R0tlQXJtSTQtcFVqSXk1aFdoY1pYTU1xOURvNzVBNVNZQWoxNC1ZV0tyZ24xREtKUGFzaw?oc=5" target="_blank" rel="noopener noreferrer">‘Absolute Ezhuthachan’: Why a 16th-century Malayalam poet is taking over global comment sections</a>
+            
+          </h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-1.5">A viral internet trend transformed a 16th-century classical poet into a global meme sensation across major social platforms.</p>
+          <span class="text-xs text-slate-400 dark:text-slate-500">The Week</span>
+        </div>
+        
+        <div class="pb-4 ">
+          <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5 leading-snug hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+            
+            <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQcUxER1lBaEt0YktGNWE1SDdKOE1JVjAwaFdDaUZyMzNhMjNNSlJPci1UM0k5bHJNLUVtM21OQzEwSFdub2JPdWU4bThERHN1RFhDRU45UmEtNzJXSzVIMkJFNXNYY3lVMWd2SnlFV0U4YzJCM1QwRzZEUjBhMFBuOTRJWnM0dnpEOUpZOHZvN21EOTRGdzJIRV9YNGxocHZuOHFUOEJ5ejMzOVMtWlZLOFJxLWJOX2JvOFc2VDl30gHQAUFVX3lxTE5FcUhOd1FpYmZ4QnA0QjdKZmlSbnZEOXZFT0pTc3RDcEhWYmZvNEt0TTZMX1g4YWVfNW5acUFvWG45dUFfdWdZeUpraFplWTJUX3BfeWVMTjNsVS00OFgxbDRqREpiWVJPeVNQU0xHcE9Od3ZhMW1obC1BT3o1YWtoWlQ3U1pBb3JNWTFLMkRESzB6Nlh2cExBUjdXSVdBVHVlMGVINktIalhPWkdrMExfOWJVYkxGeXFPWTR5Y0JrbHBTVTcxenNSUHZrUHFDRHU?oc=5" target="_blank" rel="noopener noreferrer">Washington vs Ezhuthachan: The story behind Instagram&#39;s &#39;Absolute&#39; viral trend</a>
+            
+          </h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-1.5">An exploration of how regional literary icons are being juxtaposed against Western historical figures in contemporary internet humor.</p>
+          <span class="text-xs text-slate-400 dark:text-slate-500">Gulf News</span>
+        </div>
+        
+      </div>
+      
+
+      
+      
+      
+      <div class="p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl">
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">📚 Deep Read</p>
+        <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTFBQcUVqbDNVS2UxU1pKb1JQcS0wcjVEbDlINFpjd1Yza2ZUX25CR1ZoTGhOT3hXb0pfUGVrc3RXN1k5R25hczlWb01aNWhtNU9fXzBOUFpxR3FTY1AyS2N4VjZKSlE?oc=5" target="_blank" rel="noopener noreferrer"
+           class="font-medium text-sm text-amber-600 dark:text-amber-400 hover:underline">
+          6 social media trends for 2027, backed by data and experts in the field
+        </a>
+        
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Offers data-driven insights into how audience engagement strategies are shifting ahead of the upcoming year.</p>
+        
+      </div>
+      
+    </div>
+  </div>
+  
+
+
+
+
+<div class="mt-4 mb-10 p-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl">
+  <p class="text-xs font-semibold tracking-widest uppercase text-amber-400 dark:text-amber-600 mb-3">Pattern of the Week</p>
+  <p class="text-base leading-relaxed">Across both public policy (such as Niti Ayog&#39;s quantum-AI framework and Telangana&#39;s governance initiatives) and product development (like agentic code refactoring), there is a definitive shift away from isolated experimentation toward systemic, enterprise-grade integration. Stakeholders are no longer just building or testing AI capabilities; they are actively designing the structural scaffolding, protocols, and security guardrails necessary for them to run autonomously at scale.</p>
+</div>
+
+
+
+  </main>
+
+  <!-- ARCHIVE NAVIGATION -->
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
+    <div class="border-t border-slate-200 dark:border-slate-700 pt-8">
+      <h3 class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-3">Recent Digests</h3>
+      <div class="flex flex-wrap gap-2">
+        
+        <a href="archive/2026-12-11.html" class="text-xs px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-amber-100 dark:hover:bg-amber-900/30 hover:text-amber-700 dark:hover:text-amber-400 transition-colors">
+          Dec 11
+        </a>
+        
+        <a href="archive/2026-12-10.html" class="text-xs px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-amber-100 dark:hover:bg-amber-900/30 hover:text-amber-700 dark:hover:text-amber-400 transition-colors">
+          Dec 10
+        </a>
+        
+        <a href="archive/2026-12-09.html" class="text-xs px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-amber-100 dark:hover:bg-amber-900/30 hover:text-amber-700 dark:hover:text-amber-400 transition-colors">
+          Dec 09
+        </a>
+        
+        <a href="archive/2026-12-08.html" class="text-xs px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-amber-100 dark:hover:bg-amber-900/30 hover:text-amber-700 dark:hover:text-amber-400 transition-colors">
+          Dec 08
+        </a>
+        
+        <a href="archive/2026-12-07.html" class="text-xs px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-amber-100 dark:hover:bg-amber-900/30 hover:text-amber-700 dark:hover:text-amber-400 transition-colors">
+          Dec 07
+        </a>
+        
+        <a href="archive/2026-12-05.html" class="text-xs px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-amber-100 dark:hover:bg-amber-900/30 hover:text-amber-700 dark:hover:text-amber-400 transition-colors">
+          Dec 05
+        </a>
+        
+      </div>
+    </div>
+  </div>
+  
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-500">
+      <span>Generated at 10:38 PM IST by PDD Agent</span>
+      <a href="https://github.com" class="hover:text-amber-500 transition-colors">View on GitHub →</a>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Dark mode persistence ───────────────────
+    function toggleDark() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      localStorage.setItem('pdd-theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    // Apply saved preference on load
+    (function() {
+      const saved = localStorage.getItem('pdd-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+
+    // ─── Collapsible sources ─────────────────────
+    function toggleSources() {
+      const el = document.getElementById('sources-list');
+      if (el) el.classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>
